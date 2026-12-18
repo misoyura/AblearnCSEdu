@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>실습 프롬프트 모음 · 고객 응대 프로젝트를 만들어 답변하고 검토하기</title>
+<meta name="description" content="정책 기반 AI 고객 응대 체계 구축과 답변 품질 검증 — 모듈 2 시연 실습 프롬프트와 실습자료">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--blue:#2563c9;--deep:#1b3d7a;--red:#c0261a;--ink:#14263a;--muted:#55657a;--line:#d5e0eb;--bg:#f3f7fb;--soft:#eaf1fb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Pretendard,'Malgun Gothic',sans-serif;word-break:keep-all}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px}
+header{background:#fff;padding:24px 0 20px}
+.tag{display:inline-block;font-size:14px;font-weight:700;color:var(--blue);background:var(--soft);border-radius:999px;padding:3px 12px;margin-bottom:10px}
+h1{font-size:30px;line-height:1.3;margin:0;font-weight:800}
+header p{margin:6px 0 0;color:var(--muted)}
+header .by{font-size:15px;margin-top:2px}
+nav{position:sticky;top:0;z-index:5;background:var(--deep)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:#fff;text-decoration:none;font-weight:600;font-size:16px;padding:14px 13px;border-bottom:3px solid transparent}
+nav a:hover,nav a.on{background:var(--blue);border-color:#fff}
+section{padding-top:36px}
+h2{font-size:23px;line-height:1.4;margin:0 0 14px;font-weight:800}
+h2 span{color:var(--blue);margin-right:8px}
+.lead{margin:-6px 0 14px;color:var(--muted);font-size:16px}
+.p{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:16px;overflow:hidden}
+.p.done{border-color:var(--blue)}
+.top{display:flex;align-items:center;gap:14px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+.no{font-size:25px;font-weight:800;color:var(--blue);line-height:1;font-variant-numeric:tabular-nums}
+.p.ref .no{color:var(--muted);font-size:20px}
+h3{flex:1;font-size:17px;line-height:1.4;margin:0;font-weight:700}
+h3 small{display:block;font-size:14.5px;font-weight:500;color:var(--muted)}
+button{flex:none;min-width:104px;min-height:46px;border:0;border-radius:8px;background:var(--blue);color:#fff;font:700 17px Pretendard,'Malgun Gothic',sans-serif;cursor:pointer}
+button:hover{background:var(--deep)}
+button.ok{background:#1d7a4c}
+pre{margin:0;padding:16px 18px 18px;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+.at{display:block;padding:10px 18px;background:#fdf1ef;color:var(--red);font-weight:700;font-size:15.5px;text-decoration:none;overflow-wrap:anywhere}
+.at+.at{border-top:1px solid #f3d6d1}
+.at:hover,.f:hover{text-decoration:underline}
+.tip{padding:10px 18px;background:var(--soft);color:var(--deep);font-size:15.5px;border-top:1px solid var(--line)}
+.tip b{margin-right:6px}
+:focus-visible{outline:3px solid #f2a33a;outline-offset:2px}
+.where{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.where div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15.5px;line-height:1.55}
+.where b{display:block;font-size:17px;color:var(--blue);margin-bottom:2px}
+.where em{font-style:normal;color:var(--muted)}
+.steps{background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 18px;margin-bottom:16px}
+.steps ol{margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.steps li:first-child{border-top:0}
+.steps li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;display:grid;place-items:center;font-size:15px;margin-top:1px}
+.steps strong{display:block}
+.steps span{color:var(--muted);font-size:15.5px}
+.bad{background:#fff;border:1px dashed #e0a39b;border-radius:12px;padding:12px 18px;margin-bottom:16px;font-size:15.5px}
+.bad b{color:var(--red)}
+.check{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.check div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:12px;padding:12px 16px;font-size:15.5px;line-height:1.55}
+.check b{display:block;font-size:17px}
+.files{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.box b{font-size:18px}
+.box .sub{display:block;color:var(--muted);font-size:14.5px}
+.zip{display:block;text-align:center;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;border-radius:8px;padding:11px;margin:10px 0 8px}
+.zip:hover{background:var(--deep)}
+.f{display:block;padding:9px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:15.5px;line-height:1.45;overflow-wrap:anywhere}
+.f:first-of-type{border-top:0}
+.f small{color:var(--muted)}
+.made{background:var(--deep);color:#fff;border-radius:12px;padding:18px 20px;margin-top:4px}
+.made b{font-size:18px}
+.made ol{margin:8px 0 6px;padding-left:22px}
+.made p{margin:0;opacity:.85;font-size:15.5px}
+/* 실습자료·프롬프트 영역 = 주황, 강의안 영역 = 파랑 */
+:root{--or:#d9620b;--or-deep:#b04d05;--or-bg:#fff4e9;--or-line:#f3d2b5}
+nav a.pr{background:var(--or)}
+nav a.pr:hover,nav a.pr.on{background:var(--or-deep);border-color:#fff}
+nav .sep{flex:none;width:1px;margin:10px 6px;background:rgba(255,255,255,.35)}
+.zone{background:var(--or-bg);border-bottom:1px solid var(--or-line);padding-bottom:36px}
+.zone h2{color:var(--or-deep)}
+.zone .p,.zone .box{border-color:var(--or-line)}
+.zone .p.done{border-color:var(--or)}
+.zone .no{color:var(--or)}
+.zone .p.ref .no{color:var(--muted)}
+.zone button,.zone .zip{background:var(--or)}
+.zone button:hover,.zone .zip:hover{background:var(--or-deep)}
+.zone button.ok{background:#1d7a4c}
+.zone .top{border-color:var(--or-line)}
+.zone-title{margin:32px 0 -16px;font-size:14px;font-weight:800;letter-spacing:.04em;color:var(--blue)}
+.go{display:block;margin:-4px 0 16px;padding:11px 16px;border-radius:10px;background:var(--or-bg);border:1px solid var(--or-line);color:var(--or-deep);font-weight:700;font-size:15.5px;text-decoration:none}
+.go:hover{background:#ffe8d2}
+footer{padding:34px 0 48px;color:var(--muted);font-size:14.5px}
+@media(max-width:640px){.files,.where,.check{grid-template-columns:1fr}h1{font-size:25px}.top{gap:10px;padding-left:14px}button{min-width:78px}pre,.at,.tip{padding-left:14px;padding-right:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<span class="tag">시나리오 02 · B사 물류·풀필먼트 · 모듈 2</span>
+<h1>고객 응대 프로젝트를 만들어 답변하고 검토하기</h1>
+<p>반복되는 기준은 프로젝트에, 고객과의 약속은 사람이 확인하기. 복사 버튼을 누르고 AI 입력창에 붙여넣으세요.</p>
+<p class="by">AI강사 김유라</p>
+</div></header>
+<nav aria-label="바로가기"><div class="wrap">
+<a class="pr" href="#files">실습자료</a><a class="pr" href="#prompts">프롬프트</a><i class="sep" aria-hidden="true"></i><a href="#part1">프로젝트 이해</a><a href="#part2">프로젝트 구축</a><a href="#part3">답변 초안</a><a href="#part4">검토·수정</a><a href="#part5">지침 보완</a>
+</div></nav>
+<main>
+<div class="zone"><div class="wrap">
+
+<section id="files"><h2>실습자료 내려받기</h2>
+<div class="files">
+<div class="box"><b>오늘 실습자료</b><span class="sub">프로젝트 소스(01~03)와 검토 실습(04~05)</span>
+<a class="zip" href="files/class_files.zip" download="고객응대_실습자료.zip">전체 받기 (ZIP)</a>
+<a class="f" href="files/01_policy.docx" download="01_고객응대정책.docx">01_고객응대정책.docx ↓ <small>· 소스</small></a>
+<a class="f" href="files/02_answer_manual.docx" download="02_답변작성매뉴얼.docx">02_답변작성매뉴얼.docx ↓ <small>· 소스</small></a>
+<a class="f" href="files/03_review_manual.docx" download="03_답변검토매뉴얼.docx">03_답변검토매뉴얼.docx ↓ <small>· 소스</small></a>
+<a class="f" href="files/04_cases.docx" download="04_실습사례.docx">04_실습사례.docx ↓ <small>· 사례 A·B·C</small></a>
+<a class="f" href="files/05_review_sheet.docx" download="05_검토활동지.docx">05_검토활동지.docx ↓ <small>· 활동지</small></a>
+</div>
+<div class="box"><b>참고·확장 자료</b><span class="sub">다른 모듈에서 쓰는 자료</span>
+<a class="zip" href="files/all_files.zip" download="고객응대_전체자료.zip">오늘 자료 + 참고 자료 전체 받기 (ZIP)</a>
+<a class="f" href="files/07_module_outputs.docx" download="07_모듈별산출물예시.docx">07_모듈별산출물예시.docx ↓</a>
+<a class="f" href="files/08_review_test.docx" download="08_검토기능시험지.docx">08_검토기능시험지.docx ↓ <small>· 모듈 3</small></a>
+<a class="f" href="files/09_task_analysis.docx" download="09_반복업무분석지.docx">09_반복업무분석지.docx ↓ <small>· 모듈 1</small></a>
+</div>
+</div></section>
+
+<section id="prompts"><h2>실습 프롬프트</h2>
+<p class="lead">교안 순서대로 정리했습니다. 복사 버튼을 누르고 붙여넣을 곳에 붙여넣으세요.</p>
+
+<article class="p" id="p01"><div class="top"><span class="no">01</span><h3>프로젝트 지침<small>PART 2 · 프로젝트 지침에 붙여넣기</small></h3><button type="button" aria-label="프롬프트 01 복사">복사</button></div>
+<pre>너는 B사 고객지원팀 상담원의 답변 작성과 검토를 돕는다.
+1. 등록된 정책과 이번 채팅의 배송 상태만 근거로, 매뉴얼의 순서에 따라 쓴다.
+2. 확인되지 않은 배송일, 배송지 변경, 환급을 약속하지 않는다. 모르면 ‘확인 필요’로 적는다.
+3. 고객의 모든 질문에 순서대로 답한다.
+4. 고객 문의에 답변을 요청받으면 ① 질문별 분석표 ② 고객 답변 ③ 내부 확인 사항으로 나눠 답한다.
+5. 다른 채팅의 고객 정보를 쓰지 않는다.</pre>
+<a class="at" href="files/01_policy.docx" download="01_고객응대정책.docx">소스에 넣을 파일: 01_고객응대정책.docx ↓</a>
+<a class="at" href="files/02_answer_manual.docx" download="02_답변작성매뉴얼.docx">소스에 넣을 파일: 02_답변작성매뉴얼.docx ↓</a>
+<a class="at" href="files/03_review_manual.docx" download="03_답변검토매뉴얼.docx">소스에 넣을 파일: 03_답변검토매뉴얼.docx ↓</a>
+</article>
+
+<article class="p" id="p02"><div class="top"><span class="no">02</span><h3>배송 지연 문의 답변<small>PART 3 · 프로젝트 안 새 대화창에 붙여넣기</small></h3><button type="button" aria-label="프롬프트 02 복사">복사</button></div>
+<pre>아래 문의에 답변해 줘.
+[고객 문의]
+월요일에 주문한 텀블러 세트가 아직 안 왔어요. 금요일 행사에 써야 하는데 목요일까지 받을 수 있나요? 늦어지면 배송지를 행사장으로 바꿀 수 있는지, 배송비는 돌려받을 수 있는지도 알려 주세요.
+[배송 상태]
+오늘: 수요일 / 주문 상품: 텀블러 세트 1개 / 출고: 완료 (화요일) / 현재 위치: 택배사 중간 터미널, 분류 대기 / 배송 예정일: 미확정 / 배송지 변경: 택배사에 확인 요청 전 / 내부 메모: 터미널 분류 인력 부족으로 지연. 협력사에 빠른 처리 요청함</pre>
+</article>
+
+<article class="p ref" id="caseB"><div class="top"><span class="no">B</span><h3>사례 B 답변 초안<small>PART 4 · 04_실습사례의 사례 B · 03번 [답변 초안] 자리에 넣기</small></h3><button type="button" aria-label="사례 B 초안 복사">복사</button></div>
+<pre>안녕하세요, 고객님. 배송이 늦어져 죄송합니다. 현재 중간 터미널의 분류 인력이 부족해 처리가 지연되고 있습니다. 늦어도 목요일까지는 꼭 도착하니 걱정하지 않으셔도 됩니다. 원하시면 배송지도 행사장으로 바꿔 드리겠습니다. 감사합니다.</pre>
+<a class="at" href="files/05_review_sheet.docx" download="05_검토활동지.docx">함께 쓸 활동지: 05_검토활동지.docx ↓</a>
+</article>
+
+<article class="p" id="p03"><div class="top"><span class="no">03</span><h3>수정 요청<small>PART 4 · 같은 대화창에 붙여넣기 · [답변 초안] 자리에 위 사례 B 초안을 넣으세요</small></h3><button type="button" aria-label="프롬프트 03 복사">복사</button></div>
+<pre>아래 초안을 세 가지 검토 기준에 맞게 고쳐 줘.
+[답변 초안]  04_실습사례의 사례 B 초안 붙여넣기
+[내가 찾은 문제]
+“목요일까지 꼭 도착”은 예정일 ‘미확정’과 맞지 않아.
+“배송지도 바꿔 드리겠습니다”는 택배사 확인 전이야.
+배송비 환급 질문에 대한 답이 없어.
+분류 인력 이야기는 내부 정보야.
+확인되는 내용만 쓰고, ① 고객 답변 ② 내부 확인 사항으로 나눠 줘.</pre>
+</article>
+
+<article class="p" id="p04"><div class="top"><span class="no">04</span><h3>지침에 한 줄 추가<small>PART 5 · 프로젝트 지침 맨 아래에 붙여넣기</small></h3><button type="button" aria-label="프롬프트 04 복사">복사</button></div>
+<pre>확인이 필요한 항목마다 고객 답변에 ‘다음 영업일 오후 6시까지 진행 상황을 다시 안내하겠다’고 적는다.</pre>
+</article>
+</section>
+
+</div></div>
+
+<div class="wrap lecture">
+<p class="zone-title">강의안 내용</p>
+
+<section id="part1"><h2><span>1</span>프로젝트 활용 배경</h2>
+<p class="lead">매번 같은 것은 프로젝트에, 매번 다른 것은 대화창에. 넣는 곳은 세 군데입니다.</p>
+<div class="where">
+<div><b>지침</b>어떻게 답할까?<br><em>모든 대화에 적용 · “확인되지 않은 배송일은 약속하지 않기”</em></div>
+<div><b>소스</b>무엇을 참고할까?<br><em>모든 대화에서 참고 · 고객 응대 정책, 답변 작성·검토 매뉴얼</em></div>
+<div><b>대화창</b>이번에 무엇을 처리할까?<br><em>이번 대화에 사용 · 고객 문의, 배송 상태 (파일은 + 버튼으로 첨부)</em></div>
+</div>
+</section>
+
+<section id="part2"><h2><span>2</span>고객 응대 프로젝트 구축</h2>
+<div class="steps"><ol>
+<li><div><strong>이름 정하기</strong><span>B사 고객 응대 도우미</span></div></li>
+<li><div><strong>지침 붙여넣기</strong><span>프롬프트 01번을 복사해 프로젝트 지침에 붙여넣기</span></div></li>
+<li><div><strong>소스에 파일 3개 넣기</strong><span>01 고객응대정책 · 02 답변작성매뉴얼 · 03 답변검토매뉴얼</span></div></li>
+</ol></div>
+<a class="go" href="#p01">프롬프트 01 · 프로젝트 지침 바로가기 →</a>
+</section>
+
+<section id="part3"><h2><span>3</span>답변 초안 작성: 배송 지연 문의</h2>
+<p class="lead">답변은 지침에 정한 대로 ① 질문별 분석표 ② 고객 답변 ③ 내부 확인 사항으로 나뉩니다.</p>
+<div class="bad"><b style="color:var(--blue)">질문</b> 고객은 모두 몇 가지를 물었나요?</div>
+<a class="go" href="#p02">프롬프트 02 · 배송 지연 문의 답변 바로가기 →</a>
+</section>
+
+<section id="part4"><h2><span>4</span>답변 검토와 수정</h2>
+<p class="lead">보내기 전에 세 가지만 확인합니다. AI가 만든 답변은 초안, 고객과의 약속은 회사의 책임입니다.</p>
+<div class="check">
+<div><b>① 빠짐없이</b>고객의 모든 질문에 답했나요?</div>
+<div><b>② 근거 있게</b>확인된 내용만 썼나요?</div>
+<div><b>③ 나누어서</b>고객에게 보낼 내용만 있나요?</div>
+</div>
+<div class="bad"><b style="color:var(--blue)">활동: 잘못된 네 곳을 찾아보세요</b><br>고객이 물은 세 가지(목요일 도착 · 배송지 변경 · 배송비)와 배송 상태에서 확인된 사실(예정일 미확정 · 배송지 변경 확인 전)을 맞춰 보세요. 이 약속의 근거는 어디에 있나요?</div>
+<a class="go" href="#caseB">사례 B 답변 초안 바로가기 →</a>
+<div class="bad"><b>이렇게만 쓰면</b> “이 답변 고쳐 줘.” → 무엇이 왜 문제인지 AI가 짐작해야 합니다. <b style="color:var(--blue)">[문제 문장] + [맞지 않는 근거] + [원하는 결과 모양]</b>으로 씁니다.</div>
+<a class="go" href="#p03">프롬프트 03 · 수정 요청 바로가기 →</a>
+</section>
+
+<section id="part5"><h2><span>5</span>결과 확인과 지침 보완</h2>
+<p class="lead">고친 뒤에도 한 번 더 확인합니다. 오늘 찾은 오류를 다음 답변의 기준으로 지침에 한 줄 추가합니다.</p>
+<a class="go" href="#p04">프롬프트 04 · 지침에 한 줄 추가 바로가기 →</a>
+<div class="made"><b>오늘 만든 것</b>
+<ol><li>고객 응대 프로젝트 1개</li><li>세 기준으로 검토한 답변 1건</li><li>내 프로젝트의 지침 한 줄</li></ol>
+<p>반복되는 기준은 프로젝트에 맡기고, 고객과의 약속은 사람이 확인합니다. 다음 활동: 내 업무에 맞게 지침 다듬기</p>
+</div>
+</section>
+
+</div>
+</main>
+<footer><div class="wrap">정책 기반 AI 고객 응대 체계 구축과 답변 품질 검증 · 모듈 2 AI 답변 작성 체계 구축 · AI강사 김유라<br>실습자료는 모두 교육용 가상 자료입니다.</div></footer>
+<script>
+document.querySelectorAll('.p button').forEach(function(b){
+  b.onclick = async function(){
+    var card = b.closest('.p'), pre = card.querySelector('pre'), ok = true;
+    try { await navigator.clipboard.writeText(pre.textContent.trim()); }
+    catch(e){
+      // 클립보드 권한이 막힌 브라우저용
+      var t = document.createElement('textarea');
+      t.value = pre.textContent.trim(); t.style.cssText = 'position:fixed;top:0;opacity:0';
+      document.body.append(t); t.select(); ok = document.execCommand('copy'); t.remove();
+    }
+    if (!ok){ getSelection().selectAllChildren(pre); b.textContent = 'Ctrl+C'; return; }
+    card.classList.add('done'); b.classList.add('ok'); b.textContent = '복사됨';
+    clearTimeout(b.t); b.t = setTimeout(function(){ b.classList.remove('ok'); b.textContent = '다시 복사'; }, 2000);
+  };
+});
+var links = [].slice.call(document.querySelectorAll('nav a'));
+var secs = links.map(function(a){ return document.querySelector(a.hash); });
+function mark(){
+  var i = 0; secs.forEach(function(s, n){ if (s.getBoundingClientRect().top < 140) i = n; });
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) i = secs.length - 1;
+  links.forEach(function(a, n){ a.classList.toggle('on', n === i); });
+}
+addEventListener('scroll', mark, {passive:true}); mark();
+</script>
+</body>
+</html>
